@@ -1,0 +1,225 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Unitary perfect numbers with v₂(n) ≤ 6 (Erdős Problem 1052, variant)"
+  description: >-
+    A positive integer n is unitary perfect if it is the sum of its proper
+    unitary divisors, the divisors d < n with gcd(d, n/d) = 1. Erdős Problem
+    1052 asks whether there are only finitely many; five are known: 6, 60,
+    90, 87360 = 2⁶·3·5·7·13 and one number with 24 digits. Subbarao and
+    Warren (1966) showed that 6, 60, 90 are the only ones with v₂(n) ≤ 2
+    (formal-conjectures' erdos_1052.variants.subbarao_warren). This entry
+    proves that the unitary perfect numbers with v₂(n) ≤ 6 are exactly 6,
+    60, 90 and 87360, for formal-conjectures' definition IsUnitaryPerfect.
+    Method: the unitary divisor sum of n = ∏ p^e is ∏ (p^e + 1), so n is
+    unitary perfect if and only if ∏ (p^e + 1) = 2n. A certificate checker
+    written in Lean, with a proof of soundness, case-splits on the primes of
+    n and closes each branch by a size or divisibility argument read off
+    from that equation. Seven certificate trees, one for each value of
+    v₂(n) from 0 to 6 (1, 13, 9, 7, 21, 23 and 51 nodes), are accepted by
+    decide +kernel. The result is known: Subbarao, Cook, Newberry and Weber
+    (1972) showed that any further unitary perfect number 2^a·m (m odd) has
+    a ≥ 11. As far as we know, this is the first Lean proof for cutoff 6.
+  authors:
+    - "Tuna Ovul"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tuna Ovul"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25"]
+
+sources:
+  - title: "Unitary perfect numbers"
+    authors:
+      - "M. V. Subbarao"
+      - "L. J. Warren"
+    type: paper
+    location: "Canad. Math. Bull. 9 (1966), 147–153"
+    relationship: background
+    note: >-
+      Shows that 6, 60 and 90 are the only unitary perfect numbers with
+      v₂(n) ≤ 2, the case formalized in formal-conjectures'
+      erdos_1052.variants.subbarao_warren. This entry proves the same
+      statement with the cutoff raised to 6. The paper itself was not read;
+      its content is taken from formal-conjectures' reference [SuWa66].
+    author_endorsement: not-contacted
+  - title: "On unitary perfect numbers"
+    authors:
+      - "M. V. Subbarao"
+      - "T. J. Cook"
+      - "R. S. Newberry"
+      - "J. M. Weber"
+    type: paper
+    location: "Delta 3 (1972), no. 1, 22–26"
+    relationship: formalizes
+    note: >-
+      As reported by C. R. Wall (Fibonacci Quart. 25 (1987) and 26 (1988)),
+      shows that a unitary perfect number 2^a·m (m odd) other than the known
+      ones has a ≥ 11, which contains the statement here (the fifth known
+      number has a = 18). The paper itself was not read. The Lean proof does
+      not follow it; it checks certificates produced by this entry's own
+      search script.
+    author_endorsement: not-contacted
+  - title: "Preprint on unitary perfect numbers with small 2-adic valuation"
+    authors:
+      - "T. Maciejewski"
+    type: preprint
+    id: "https://doi.org/10.5281/zenodo.24543262"
+    location: "Zenodo, 2026"
+    relationship: background
+    note: >-
+      An exhaustive search, not peer reviewed, built on the same balance
+      (2^a + 1) ∏ (p^e + 1) = 2^(a+1) ∏ p^e with explicit search trees for
+      small a. The certificates in this entry were produced by this entry's
+      own script, written without reference to the preprint.
+    author_endorsement: not-contacted
+  - title: "Erdős Problem #1052"
+    authors:
+      - "Thomas F. Bloom"
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem-proposer"
+    id: "https://www.erdosproblems.com/1052"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/1052"
+    relationship: background
+    note: >-
+      The open question (are there only finitely many unitary perfect
+      numbers?). This entry proves a classification for v₂(n) ≤ 6 and does
+      not address the open question.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/c2c28eba3793231fe74fcd6c23f34ac262fe99eb/FormalConjectures/ErdosProblems/1052.lean"
+    relationship: builds-on
+    note: >-
+      The definitions properUnitaryDivisors and IsUnitaryPerfect are copied
+      verbatim from this file (the same text at commit
+      54914c8e4fcb429392af49d784274db329ae9feb and on main as of
+      2026-12-17), and so are the four test lemmas isUnitaryPerfect_6, _60,
+      _90 and _87360 used for the converse direction, without their
+      category attributes. The theorem has the shape of
+      erdos_1052.variants.subbarao_warren (added in pull request 9247) with
+      the cutoff 2 replaced by 6; this statement is not in
+      formal-conjectures.
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000058&version=1"
+    relationship: independent
+    note: >-
+      Lean proof of the cutoff-2 case (erdos_1052.variants.subbarao_warren)
+      by Dmitrii Schultsev. This entry implies that statement. No code from
+      it is used here. As far as we know, no Lean proof for a cutoff above 2
+      existed before this one: a search on 2026-12-17 of formal-conjectures
+      main and its open pull requests, the Palomar registry,
+      plby/lean-proofs, Left to Solve, and GitHub code and repository search
+      found none.
+  - id: "https://github.com/tunaovul/erdos1052-unitary-perfect-v2-lean"
+    relationship: other
+    note: >-
+      The same proof on Lean v4.33.1, depending on formal-conjectures at
+      commit 54914c8e and importing its definitions and test lemmas
+      unchanged. This entry is its port to Lean v4.35.0 and Mathlib alone;
+      apart from module headers and imports, the only changes are three
+      lemma names renamed in Mathlib (Finset.prod_le_prod₀,
+      Finset.prod_lt_prod_of_nonempty₀).
+
+status:
+  scope: >-
+    Formalizes: for every natural number n, (IsUnitaryPerfect n ∧
+    n.factorization 2 ≤ 6) ↔ n ∈ {6, 60, 90, 87360}, with formal-conjectures'
+    IsUnitaryPerfect. Both directions are proved. The open question of Erdős
+    Problem 1052 is not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Lean proof written in a research harness with a locked statement,
+        kernel-checked verification and standard axioms only. Blind attempt:
+        the agent was given only the statement file, without the literature
+        notes or the proof plan, in a copy of the workspace from which they
+        were removed. It wrote the product formula, the certificate checker
+        and its soundness proof, and a Python script that searches for the
+        certificates, and reached a complete proof of 651 lines in about 36
+        minutes. A second attempt, given a proof plan and the cutoff-2 Lean
+        proof as reference, was stopped when the blind attempt succeeded;
+        nothing from it is used here.
+      cost:
+        wall_time: "about 36 minutes"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: >-
+        Statement only, no brief and no informal proof.
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Race check for existing Lean proofs, drafting of the statement for
+        the human's approval, port of the proof to this Palomar layout (Lean
+        v4.35.0, Mathlib v4.35.0, module system, Mathlib-only Challenge) and
+        documentation.
+      cost:
+        wall_time: "not fully tracked"
+        spend_usd: "subscription-based (Claude Max), not tracked per run"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based (Claude Max), not tracked per run"
+  notes: >-
+    No human wrote the Lean proof. The mathematics is known (Subbarao and
+    Warren 1966; Subbarao, Cook, Newberry and Weber 1972). The human
+    maintainer chose the target and approved the formal statement before any
+    proving, after seeing it with an English paraphrase and its edge cases.
+    AI agents (Claude models) wrote the proof, and the Lean kernel checked
+    it.
+
+fidelity:
+  divergences: >-
+    The definitions properUnitaryDivisors and IsUnitaryPerfect are
+    formal-conjectures' text verbatim; they have no proof fields, so they
+    elaborate to the same terms in Challenge.lean and in
+    Erdos1052UnitaryPerfect/Statement.lean. The statement is ours: it is
+    formal-conjectures' erdos_1052.variants.subbarao_warren with the cutoff
+    raised from 2 to 6 and the answer {6, 60, 90} replaced by
+    {6, 60, 90, 87360}, written with ∀ n instead of a binder (the same
+    type). n.factorization 2 is Mathlib's exponent of 2 and is 0 for odd n
+    and for n = 0; n = 0 is not unitary perfect, so the equivalence holds
+    there; odd n are included, so the statement contains "there is no odd
+    unitary perfect number". The cutoff 6 is the smallest that reaches
+    87360 = 2⁶·3·5·7·13.
+
+review:
+  status: "unchecked"
+  reviewers:
+    - "none"
+  notes: >-
+    No human has reviewed the Lean proof. Correctness rests on the Lean
+    kernel and the independent kernels run by Comparator. The statement was
+    approved by the human maintainer before proving. The mathematics is
+    known; no new mathematics is claimed.
+
+alignment:
+  namespace: "Erdos1052UnitaryPerfect"
+  statements:
+    - source: "The unitary perfect numbers n with v₂(n) ≤ 6 are 6, 60, 90 and 87360"
+      lean: "Erdos1052UnitaryPerfect.erdos_1052_v2_le_six"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        ∀ n : ℕ, (IsUnitaryPerfect n ∧ n.factorization 2 ≤ 6) ↔
+        n ∈ ({6, 60, 90, 87360} : Set ℕ), with formal-conjectures'
+        Erdos1052.IsUnitaryPerfect.
+
+acknowledgements: >-
+  Mathlib. M. V. Subbarao and L. J. Warren, and M. V. Subbarao, T. J. Cook,
+  R. S. Newberry and J. M. Weber, for the mathematics, and C. R. Wall for
+  the account of the 1972 result. Dmitrii Schultsev for the Lean proof of
+  the cutoff-2 case. The definitions, the test lemmas and the shape of the
+  statement are from google-deepmind/formal-conjectures (Apache-2.0,
+  copyright The Formal Conjectures Authors).
