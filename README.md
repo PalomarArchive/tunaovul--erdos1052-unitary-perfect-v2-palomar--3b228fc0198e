@@ -6,12 +6,10 @@ $87360 = 2^6 \cdot 3 \cdot 5 \cdot 7 \cdot 13$. A divisor $d$ of $n$ is unitary 
 $\gcd(d, n/d) = 1$, and $n > 0$ is unitary perfect if it is the sum of its unitary divisors other
 than $n$ itself; $v_2(n)$ is the exponent of 2 in $n$.
 
-The case $v_2(n) \le 2$ (answer $6, 60, 90$) is Subbarao and Warren's (1966), formal-conjectures'
-`erdos_1052.variants.subbarao_warren`, and has a Lean proof by Dmitrii Schultsev
+The theorem is Subbarao and Warren's (1966). Its case $v_2(n) \le 2$ (answer $6, 60, 90$) is
+formal-conjectures' `erdos_1052.variants.subbarao_warren` and has a Lean proof by Dmitrii Schultsev
 ([PALOMAR-2026-12-04-000058](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000058&version=1)).
-This entry raises the cutoff to 6, the smallest that reaches 87360. The mathematics is known:
-Subbarao, Cook, Newberry and Weber (1972) showed that any further unitary perfect number
-$2^a m$ ($m$ odd) has $a \ge 11$. As far as we know, this is the first Lean proof for cutoff 6
+This entry raises the cutoff to 6, the smallest that reaches 87360. As far as we know, this is the first Lean proof for cutoff 6
 (search of 2026-12-17). [Erdős problem #1052](https://www.erdosproblems.com/1052) itself, whether
 there are only finitely many unitary perfect numbers, remains open, and this entry does not
 address it.
@@ -133,10 +131,12 @@ before any proving. No new mathematics is claimed. See `formalization.yaml` for 
 ## References
 
 - M. V. Subbarao and L. J. Warren, *Unitary perfect numbers*, Canad. Math. Bull. 9 (1966),
-  147–153.
+  147–153. The source of the theorem. We read it through the next two papers, which state it in full.
+- M. V. Subbarao, *Are there an infinity of unitary perfect numbers?*, Amer. Math. Monthly 77
+  (1970), 389–390 ([PDF](https://www.math.ualberta.ca/~subbarao/documents/1970Infinity.pdf)), Theorem A.
 - M. V. Subbarao, T. J. Cook, R. S. Newberry and J. M. Weber, *On unitary perfect numbers*,
-  Delta 3 (1972), no. 1, 22–26, as reported by C. R. Wall, Fibonacci Quart. 25 (1987),
-  312–316, and 26 (1988), 312–317. We have not read the 1972 paper.
+  Delta 3 (1972), no. 1, 22–26 ([PDF](https://www.math.ualberta.ca/~subbarao/documents/Subbarao_Cook_Newberry_Weber1972.pdf)), Theorem 1. Its Theorem 2
+  excludes $v_2(n) = 8, 9, 10$.
 - T. Maciejewski, preprint on unitary perfect numbers, Zenodo,
   [10.5281/zenodo.24543262](https://doi.org/10.5281/zenodo.24543262) (2026), not peer
   reviewed: an exhaustive search built on the same balance equation.

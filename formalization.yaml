@@ -7,20 +7,18 @@ project:
     A positive integer n is unitary perfect if it is the sum of its proper
     unitary divisors, the divisors d < n with gcd(d, n/d) = 1. Erdős Problem
     1052 asks whether there are only finitely many; five are known: 6, 60,
-    90, 87360 = 2⁶·3·5·7·13 and one number with 24 digits. Subbarao and
-    Warren (1966) showed that 6, 60, 90 are the only ones with v₂(n) ≤ 2
-    (formal-conjectures' erdos_1052.variants.subbarao_warren). This entry
-    proves that the unitary perfect numbers with v₂(n) ≤ 6 are exactly 6,
-    60, 90 and 87360, for formal-conjectures' definition IsUnitaryPerfect.
+    90, 87360 = 2⁶·3·5·7·13 and one number with 24 digits. This entry proves
+    a theorem of Subbarao and Warren (1966): the unitary perfect numbers
+    with v₂(n) ≤ 6 are exactly 6, 60, 90 and 87360. It uses
+    formal-conjectures' definition IsUnitaryPerfect, whose variant
+    erdos_1052.variants.subbarao_warren is the case v₂(n) ≤ 2.
     Method: the unitary divisor sum of n = ∏ p^e is ∏ (p^e + 1), so n is
     unitary perfect if and only if ∏ (p^e + 1) = 2n. A certificate checker
     written in Lean, with a proof of soundness, case-splits on the primes of
     n and closes each branch by a size or divisibility argument read off
     from that equation. Seven certificate trees, one for each value of
     v₂(n) from 0 to 6 (1, 13, 9, 7, 21, 23 and 51 nodes), are accepted by
-    decide +kernel. The result is known: Subbarao, Cook, Newberry and Weber
-    (1972) showed that any further unitary perfect number 2^a·m (m odd) has
-    a ≥ 11. As far as we know, this is the first Lean proof for cutoff 6.
+    decide +kernel. No new mathematics is claimed. As far as we know, this is the first Lean proof for cutoff 6.
   authors:
     - "Tuna Ovul"
   license: "Apache-2.0"
@@ -38,13 +36,15 @@ sources:
       - "L. J. Warren"
     type: paper
     location: "Canad. Math. Bull. 9 (1966), 147–153"
-    relationship: background
+    relationship: formalizes
     note: >-
-      Shows that 6, 60 and 90 are the only unitary perfect numbers with
-      v₂(n) ≤ 2, the case formalized in formal-conjectures'
-      erdos_1052.variants.subbarao_warren. This entry proves the same
-      statement with the cutoff raised to 6. The paper itself was not read;
-      its content is taken from formal-conjectures' reference [SuWa66].
+      The source of the theorem. The paper itself was not read. Its result
+      is stated in full, and attributed to it, as Theorem 1 of the 1972
+      paper and Theorem A of the 1970 note below, both read. Parts (2), (3),
+      (5) and (7) of Theorem 1 are the cases v₂(n) = 1, v₂(n) = 2,
+      v₂(n) = 3, 4, 5, 7 and v₂(n) = 6. The Lean proof does not follow the
+      paper. It checks certificates produced by this entry's own search
+      script.
     author_endorsement: not-contacted
   - title: "On unitary perfect numbers"
     authors:
@@ -53,15 +53,24 @@ sources:
       - "R. S. Newberry"
       - "J. M. Weber"
     type: paper
+    id: "https://www.math.ualberta.ca/~subbarao/documents/Subbarao_Cook_Newberry_Weber1972.pdf"
     location: "Delta 3 (1972), no. 1, 22–26"
-    relationship: formalizes
+    relationship: background
     note: >-
-      As reported by C. R. Wall (Fibonacci Quart. 25 (1987) and 26 (1988)),
-      shows that a unitary perfect number 2^a·m (m odd) other than the known
-      ones has a ≥ 11, which contains the statement here (the fifth known
-      number has a = 18). The paper itself was not read. The Lean proof does
-      not follow it; it checks certificates produced by this entry's own
-      search script.
+      Theorem 1 states the result of Subbarao and Warren and attributes it
+      to their 1966 paper. Theorem 2 adds that v₂(n) = 8, 9, 10 are
+      impossible, which is not part of this entry.
+    author_endorsement: not-contacted
+  - title: "Are there an infinity of unitary perfect numbers?"
+    authors:
+      - "M. V. Subbarao"
+    type: paper
+    id: "https://www.math.ualberta.ca/~subbarao/documents/1970Infinity.pdf"
+    location: "Amer. Math. Monthly 77 (1970), 389–390"
+    relationship: background
+    note: >-
+      Asks the finiteness question and restates the theorem of Subbarao and
+      Warren as Theorem A.
     author_endorsement: not-contacted
   - title: "Preprint on unitary perfect numbers with small 2-adic valuation"
     authors:
@@ -172,8 +181,7 @@ automation:
       prompting_notes: "n/a"
   spend_usd: "subscription-based (Claude Max), not tracked per run"
   notes: >-
-    No human wrote the Lean proof. The mathematics is known (Subbarao and
-    Warren 1966; Subbarao, Cook, Newberry and Weber 1972). The human
+    No human wrote the Lean proof. The theorem is Subbarao and Warren's (1966). The human
     maintainer chose the target and approved the formal statement before any
     proving, after seeing it with an English paraphrase and its edge cases.
     AI agents (Claude models) wrote the proof, and the Lean kernel checked
@@ -217,9 +225,7 @@ alignment:
         Erdos1052.IsUnitaryPerfect.
 
 acknowledgements: >-
-  Mathlib. M. V. Subbarao and L. J. Warren, and M. V. Subbarao, T. J. Cook,
-  R. S. Newberry and J. M. Weber, for the mathematics, and C. R. Wall for
-  the account of the 1972 result. Dmitrii Schultsev for the Lean proof of
+  Mathlib. M. V. Subbarao and L. J. Warren for the theorem. Dmitrii Schultsev for the Lean proof of
   the cutoff-2 case. The definitions, the test lemmas and the shape of the
   statement are from google-deepmind/formal-conjectures (Apache-2.0,
   copyright The Formal Conjectures Authors).

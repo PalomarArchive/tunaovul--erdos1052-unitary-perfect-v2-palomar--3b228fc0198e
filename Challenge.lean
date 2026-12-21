@@ -15,8 +15,8 @@ public import Mathlib
 A divisor `d` of `n` is unitary if `gcd(d, n / d) = 1`, and `n > 0` is unitary perfect if it is
 the sum of its unitary divisors other than `n` itself. Erdős Problem #1052 asks whether there are
 only finitely many unitary perfect numbers. Five are known: `6, 60, 90, 87360` and one number
-with 24 digits. Subbarao and Warren (1966) showed that `6, 60, 90` are the only ones with
-`v₂(n) ≤ 2`. This entry proves the same for `v₂(n) ≤ 6`, where `87360 = 2⁶·3·5·7·13` joins:
+with 24 digits. Subbarao and Warren (1966) showed that `6, 60, 90` and `87360 = 2⁶·3·5·7·13`
+are the only ones with `v₂(n) ≤ 6`. This entry proves their theorem:
 
 * `Erdos1052UnitaryPerfect.erdos_1052_v2_le_six`: for every `n`, `n` is unitary perfect with
   `v₂(n) ≤ 6` if and only if `n ∈ {6, 60, 90, 87360}`.
