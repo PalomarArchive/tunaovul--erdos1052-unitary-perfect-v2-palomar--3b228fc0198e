@@ -88,7 +88,7 @@ arguments read off from the product formula: the fixed components already give
 $\sigma^*(n)/n > 2$; they give exactly 2, so $n$ is their product; a prime power divides the
 known part of the left side but not $2n$; or all remaining primes are at least $B$, there are at
 most $k$ of them by counting factors of 2, and even then $\sigma^*(n)/n < 2$. `check_sound`
-proves that an accepted certificate forces $n \in \{6, 60, 90, 87360\}$.
+proves that an accepted certificate forces $n \in \lbrace 6, 60, 90, 87360\rbrace$.
 
 **Certificates** (`Proof.lean`): one for each $v_2(n) = 0, \dots, 6$, with 1, 13, 9, 7, 21, 23
 and 51 nodes, each accepted by `decide +kernel`. They were produced by
